@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register – Integrated Polar Science and Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b2540;
+    --ice: #eef5fa;
+    --glacier: #cfe3f1;
+    --aurora: #1fa896;
+    --card: #ffffff;
+    --muted: #4b6479;
+    --error: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; margin: 0; }
+  body {
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(120% 60% at 50% 0%, var(--glacier) 0%, var(--ice) 60%, #ffffff 100%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 22px;
+    padding: 32px 26px 28px;
+    box-shadow: 8px 8px 0 var(--glacier);
+  }
+  .title {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--ink);
+  }
+  .hidden { display: none !important; }
+
+  /* Role selector */
+  .roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--glacier);
+  }
+  .role { position: relative; }
+  .role input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .role span {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 8px; font-weight: 600;
+    border: 1.5px solid var(--ink); border-radius: 10px; background: #fff;
+  }
+  .role span::before {
+    content: ""; width: 14px; height: 14px; border-radius: 50%;
+    border: 1.5px solid var(--ink); background: #fff;
+  }
+  .role input:checked + span { background: var(--ink); color: #fff; }
+  .role input:checked + span::before { background: var(--aurora); border-color: #fff; }
+  .role input:focus-visible + span { outline: 3px solid var(--aurora); outline-offset: 2px; }
+
+  .hint { margin: 22px 0 6px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  .heading { margin: 20px 0 4px; font-size: 1.05rem; font-weight: 800; }
+
+  /* Fields */
+  .field { margin-top: 16px; }
+  label, .label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
+  input[type="text"], input[type="number"], input[type="email"], input[type="password"], select {
+    width: 100%; font: inherit; padding: 12px; color: var(--ink);
+    background: #fff; border: 1.5px solid var(--ink); border-radius: 10px;
+  }
+  input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible, .file-btn:focus-within {
+    outline: 3px solid var(--aurora); outline-offset: 2px;
+  }
+  .choices { display: flex; gap: 8px; flex-wrap: wrap; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .choice span { display: block; padding: 9px 16px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.92rem; }
+  .choice input:checked + span { background: var(--ink); color: #fff; }
+  .choice input:focus-visible + span { outline: 3px solid var(--aurora); outline-offset: 2px; }
+
+  .file-btn {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border: 1.5px dashed var(--ink); border-radius: 10px; cursor: pointer; background: var(--ice);
+  }
+  .file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .file-btn .pick { padding: 5px 12px; font-weight: 600; font-size: 0.85rem; color: #fff; background: var(--ink); border-radius: 8px; }
+  .file-btn .name { font-size: 0.88rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .small { margin: 5px 0 0; font-size: 0.78rem; color: var(--muted); }
+
+  .id-hint { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+  .userid-box { margin-top: 22px; padding: 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--ice); }
+  .userid-box h3 { margin: 0 0 4px; font-size: 1rem; }
+  .userid-box .field { margin-top: 10px; }
+  .prefixed { display: flex; }
+  .prefixed .prefix {
+    display: flex; align-items: center; padding: 0 14px; font-weight: 800; letter-spacing: 0.05em;
+    color: #fff; background: var(--ink); border: 1.5px solid var(--ink); border-right: 0; border-radius: 10px 0 0 10px;
+  }
+  .prefixed input { border-radius: 0 10px 10px 0; }
+
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 46px; }
+  .eye {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .eye:hover { background: var(--glacier); }
+  .eye:focus-visible { outline: 3px solid var(--aurora); outline-offset: 1px; }
+  .eye svg { width: 20px; height: 20px; }
+  .eye .off { display: none; }
+  .eye[aria-pressed="true"] .on { display: none; }
+  .eye[aria-pressed="true"] .off { display: block; }
+  .btn {
+    display: block; width: 100%; margin-top: 24px; font: inherit; font-weight: 600; padding: 13px 10px;
+    color: #fff; background: var(--ink); border: 1.5px solid var(--ink); border-radius: 10px; cursor: pointer;
+    transition: background-color .15s;
+  }
+  .btn:hover { background: #12365c; }
+  .signin { display: block; margin-top: 18px; text-align: center; font-size: 0.9rem; color: var(--muted); }
+  .signin:hover { color: var(--ink); }
+
+  /* Popup */
+  .popup-overlay { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(11, 37, 64, 0.45); }
+  .popup-overlay.show { display: flex; }
+  .popup { width: 100%; max-width: 340px; padding: 26px 22px 20px; text-align: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--glacier); }
+  .popup h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--error); }
+  .popup.ok h2 { color: var(--aurora); }
+  .popup p { margin: 0 0 18px; font-size: 0.95rem; line-height: 1.5; white-space: pre-line; }
+  .popup p.list { text-align: left; }
+  .popup button { font: inherit; font-weight: 600; padding: 10px 28px; color: #fff; background: var(--ink); border: 1.5px solid var(--ink); border-radius: 10px; cursor: pointer; }
+  .popup button:focus-visible { outline: 3px solid var(--aurora); outline-offset: 2px; }
+
+  @media (max-width: 360px) { .title { font-size: 1.45rem; } }
+
+  /* Footer layout */
+  html, body { height: auto; min-height: 100vh; }
+  body { flex-direction: column; align-items: center; justify-content: flex-start; }
+  .card { margin: auto; }
+  .site-footer { width: 100%; padding: 20px 0 0; text-align: center; font-size: 0.8rem; color: var(--muted, #4b6479); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">Integrated Polar Science and Outreach</h1>
+
+    <div class="roles" role="radiogroup" aria-label="Register as">
+      <label class="role"><input type="radio" name="role" value="user"><span>User</span></label>
+      <label class="role"><input type="radio" name="role" value="researcher"><span>Researcher</span></label>
+    </div>
+
+    <p class="hint" id="hint">Select User or Researcher to continue.</p>
+
+    <form id="regForm" class="hidden" novalidate>
+      <h2 class="heading" id="formHeading">For User</h2>
+
+      <div class="field">
+        <label for="fullName">Name</label>
+        <input id="fullName" type="text" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <span class="label" id="genderLabel">Gender</span>
+        <div class="choices" role="radiogroup" aria-labelledby="genderLabel">
+          <label class="choice"><input type="radio" name="gender" value="Male"><span>Male</span></label>
+          <label class="choice"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+          <label class="choice"><input type="radio" name="gender" value="Other"><span>Other</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="age">Age</label>
+        <input id="age" type="number" inputmode="numeric" min="1" max="120">
+      </div>
+
+      <div class="field">
+        <label for="country">Country</label>
+        <select id="country"><option value="">Select country</option></select>
+      </div>
+
+      <div class="field">
+        <label for="email">Email ID</label>
+        <input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="text" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
+      </div>
+
+      <div class="field hidden" id="degreeField">
+        <span class="label" id="degreeLabel">Degree proof</span>
+        <label class="file-btn" for="degreeProof">
+          <input id="degreeProof" type="file" accept="application/pdf,.pdf" aria-labelledby="degreeLabel">
+          <span class="pick">Choose PDF</span>
+          <span class="name" id="fileName">No file chosen</span>
+        </label>
+        <p class="small">PDF only, up to 5 MB.</p>
+      </div>
+
+      <div class="userid-box">
+        <h3 id="useridTitle">Create your user ID</h3>
+        <div class="field">
+          <label for="uname">User Name</label>
+          <div class="prefixed">
+            <span class="prefix" id="prefix">US-</span>
+            <input id="uname" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="your name">
+          </div>
+          <p class="id-hint">3–20 letters, numbers or underscores. Your ID will be <strong id="preview">US-…</strong></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Create password</label>
+        <div class="pw-wrap">
+          <input id="password" type="password" autocomplete="new-password">
+          <button type="button" class="eye" aria-label="Show password" aria-pressed="false" data-target="password">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a19.7 19.7 0 0 1-3.16 4.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+          </button>
+        </div>
+        <p class="small">At least 8 characters with an uppercase letter, a number and a special character.</p>
+      </div>
+
+      <button class="btn" type="submit">Register</button>
+    </form>
+
+    <a class="signin" href="login.html">Go to login page</a>
+  </main>
+
+  <footer class="site-footer">&copy; 2026 Integrated Polar Science and Outreach. All rights reserved.</footer>
+
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup" id="popup" role="alertdialog" aria-modal="true" aria-labelledby="popupTitle" aria-describedby="popupText">
+      <h2 id="popupTitle"></h2>
+      <p id="popupText"></p>
+      <button type="button" id="popupOk">OK</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MAX_PDF = 5 * 1024 * 1024;
+  var role = null;
+
+  // Countries (ISO codes, names come from the browser)
+  var codes = 'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
+  var names = null;
+  try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  codes.map(function (c) { return [c, names ? names.of(c) : c]; })
+    .sort(function (a, b) { return a[1].localeCompare(b[1]); })
+    .forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p[1]; o.textContent = p[1];
+      $('country').appendChild(o);
+    });
+
+  // Returns a popup message naming exactly which password rules are not met, or '' if all pass
+  function pwProblem(pw) {
+    var miss = [];
+    if (pw.length < 8) miss.push('\u2022 At least 8 characters (yours has ' + pw.length + ')');
+    if (!/[A-Z]/.test(pw)) miss.push('\u2022 An uppercase letter (A\u2013Z)');
+    if (!/[0-9]/.test(pw)) miss.push('\u2022 A number (0\u20139)');
+    if (!/[^A-Za-z0-9]/.test(pw)) miss.push('\u2022 A special character (for example ! @ # $ %)');
+    return miss.length ? 'Your password is missing:\n' + miss.join('\n') : '';
+  }
+
+  // Popup
+  function showPopup(text, ok) {
+    $('popupTitle').textContent = ok ? 'Success' : 'Please check';
+    $('popupText').textContent = text;
+    $('popupText').className = text.indexOf('\n') > -1 ? 'list' : '';
+    $('popup').className = 'popup' + (ok ? ' ok' : '');
+    $('popupOverlay').classList.add('show');
+    $('popupOk').focus();
+  }
+  function closePopup() { $('popupOverlay').classList.remove('show'); if (window.__goLogin) location.href = 'login.html'; }
+  $('popupOk').addEventListener('click', closePopup);
+  $('popupOverlay').addEventListener('click', function (e) { if (e.target === this) closePopup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });
+
+  // Role switch
+  function updatePreview() {
+    var prefix = role === 'researcher' ? 'RS-' : 'US-';
+    $('preview').textContent = prefix + ($('uname').value || '…');
+  }
+  document.querySelectorAll('input[name="role"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      role = r.value;
+      var isR = role === 'researcher';
+      $('hint').classList.add('hidden');
+      $('regForm').classList.remove('hidden');
+      $('formHeading').textContent = isR ? 'For Researcher' : 'For User';
+      $('degreeField').classList.toggle('hidden', !isR);
+      $('prefix').textContent = isR ? 'RS-' : 'US-';
+      $('useridTitle').textContent = isR ? 'Create your researcher ID' : 'Create your user ID';
+      updatePreview();
+    });
+  });
+
+  $('uname').addEventListener('input', function () {
+    this.value = this.value.replace(/[^A-Za-z0-9_]/g, '');
+    updatePreview();
+  });
+
+  $('phone').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  });
+
+  document.querySelectorAll('.eye').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var input = $(btn.getAttribute('data-target'));
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
+
+  $('degreeProof').addEventListener('change', function () {
+    $('fileName').textContent = this.files[0] ? this.files[0].name : 'No file chosen';
+  });
+
+  // Submit
+  $('regForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('fullName').value.trim();
+    var gender = document.querySelector('input[name="gender"]:checked');
+    var age = parseInt($('age').value, 10);
+    var country = $('country').value;
+    var email = $('email').value.trim();
+    var phone = $('phone').value.trim();
+    var uname = $('uname').value.trim();
+    var pw = $('password').value;
+    var file = $('degreeProof').files[0];
+
+    if (!name) return showPopup('Please enter your name.');
+    if (!gender) return showPopup('Please select your gender.');
+    if (!age || age < 1 || age > 120) return showPopup('Please enter a valid age.');
+    if (!country) return showPopup('Please select your country.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showPopup('Please enter a valid email ID.');
+    if (!/^[0-9]{10}$/.test(phone)) return showPopup('Phone number must be exactly 10 digits.');
+    if (role === 'researcher') {
+      if (!file) return showPopup('Please upload your degree proof as a PDF.');
+      if (!/\.pdf$/i.test(file.name) || (file.type && file.type !== 'application/pdf')) return showPopup('Degree proof must be a PDF file.');
+      if (file.size > MAX_PDF) return showPopup('The PDF is larger than 5 MB.');
+    }
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(uname)) return showPopup('User name must be 3–20 letters, numbers or underscores.');
+
+    var pwErr = pwProblem(pw);
+    if (pwErr) return showPopup(pwErr);
+
+    var userId = (role === 'researcher' ? 'RS-' : 'US-') + uname;
+
+    /* TODO: send to your backend. For a researcher, use FormData so the PDF is uploaded, e.g.
+       var fd = new FormData();
+       fd.append('role', role); fd.append('name', name); fd.append('gender', gender.value);
+       fd.append('age', age); fd.append('country', country);
+       fd.append('password', pw); // hash it on the server, never store plain text
+       fd.append('email', email); fd.append('phone', phone); fd.append('userId', userId);
+       if (file) fd.append('degreeProof', file);
+       fetch('/api/register', { method: 'POST', body: fd }) */
+
+    showPopup('Registered successfully. Your ID is ' + userId + '.', true);
+    window.__goLogin = true;
+  });
+})();
+</script>
+</body>
+</html>

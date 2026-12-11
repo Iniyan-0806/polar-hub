@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPSO – Integrated Polar Science and Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b2540;
+    --ice: #eef5fa;
+    --glacier: #cfe3f1;
+    --aurora: #1fa896;
+    --aurora-dark: #167c6e;
+    --card: #ffffff;
+    --muted: #4b6479;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 60% at 50% 0%, var(--glacier) 0%, var(--ice) 60%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 380px;
+    min-height: 460px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 22px;
+    padding: 36px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 8px 8px 0 var(--glacier);
+  }
+  .title {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--ink);
+  }
+  .description {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+  .actions {
+    margin-top: auto;
+    padding-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    padding: 13px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--ink);
+    transition: background-color .15s, color .15s;
+  }
+  .btn-login { background: var(--ink); color: #fff; }
+  .btn-login:hover { background: #12365c; }
+  .btn-register { background: #fff; color: var(--ink); }
+  .btn-register:hover { background: var(--glacier); }
+  .btn:focus-visible { outline: 3px solid var(--aurora); outline-offset: 3px; }
+  @media (max-width: 360px) {
+    .title { font-size: 1.45rem; }
+    .actions { grid-template-columns: 1fr; }
+  }
+
+  /* Footer layout */
+  html, body { height: auto; min-height: 100vh; }
+  body { flex-direction: column; align-items: center; justify-content: flex-start; }
+  .card { margin: auto; }
+  .site-footer { width: 100%; padding: 20px 0 0; text-align: center; font-size: 0.8rem; color: var(--muted, #4b6479); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">Integrated Polar Science and Outreach</h1>
+
+    <p class="description">
+      Explore research from the Arctic, the Antarctic and the high mountains in one place.
+      Follow field expeditions, find open data and learning resources,
+      and connect with scientists and educators working at the poles.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-login" href="login.html">Login</a>
+      <a class="btn btn-register" href="register.html">Register</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">&copy; 2026 Integrated Polar Science and Outreach. All rights reserved.</footer>
+</body>
+</html>

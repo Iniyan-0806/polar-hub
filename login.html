@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login – Integrated Polar Science and Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --error: #b3261e;
+    --ink: #0b2540;
+    --ice: #eef5fa;
+    --glacier: #cfe3f1;
+    --aurora: #1fa896;
+    --card: #ffffff;
+    --muted: #4b6479;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(120% 60% at 50% 0%, var(--glacier) 0%, var(--ice) 60%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 22px;
+    padding: 36px 28px 32px;
+    box-shadow: 8px 8px 0 var(--glacier);
+  }
+  .title {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--ink);
+  }
+  form { margin-top: 28px; }
+  .field { margin-bottom: 18px; }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  input {
+    width: 100%;
+    font: inherit;
+    padding: 12px 12px;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+  }
+  input:focus-visible { outline: 3px solid var(--aurora); outline-offset: 2px; }
+  .btn {
+    display: block;
+    width: 100%;
+    margin-top: 26px;
+    font: inherit;
+    font-weight: 600;
+    padding: 13px 10px;
+    color: #fff;
+    background: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color .15s;
+  }
+  .btn:hover { background: #12365c; }
+  .btn:focus-visible { outline: 3px solid var(--aurora); outline-offset: 3px; }
+  .forgot {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .forgot:hover { color: var(--ink); }
+  .forgot:focus-visible { outline: 3px solid var(--aurora); outline-offset: 3px; border-radius: 4px; }
+  @media (max-width: 360px) { .title { font-size: 1.45rem; } }
+
+  /* Footer layout */
+  html, body { height: auto; min-height: 100vh; }
+  body { flex-direction: column; align-items: center; justify-content: flex-start; }
+  .card { margin: auto; }
+  .site-footer { width: 100%; padding: 20px 0 0; text-align: center; font-size: 0.8rem; color: var(--muted, #4b6479); }
+  .popup-overlay { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(11, 37, 64, 0.45); }
+  .popup-overlay.show { display: flex; }
+  .popup { width: 100%; max-width: 340px; padding: 26px 22px 20px; text-align: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--glacier); }
+  .popup h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--error); }
+  .popup p { margin: 0 0 18px; font-size: 0.95rem; line-height: 1.5; }
+  .popup button { font: inherit; font-weight: 600; padding: 10px 28px; color: #fff; background: var(--ink); border: 1.5px solid var(--ink); border-radius: 10px; cursor: pointer; }
+  .popup button:focus-visible { outline: 3px solid var(--aurora); outline-offset: 2px; }
+  .prefixed { display: flex; }
+  .prefixed select { flex: none; font: inherit; font-weight: 800; letter-spacing: 0.05em; padding: 0 10px; color: #fff; background: var(--ink); border: 1.5px solid var(--ink); border-right: 0; border-radius: 10px 0 0 10px; cursor: pointer; }
+  .prefixed select:focus-visible { outline: 3px solid var(--aurora); outline-offset: 2px; }
+  .prefixed input { border-radius: 0 10px 10px 0; min-width: 0; }
+  .hint { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+  .register { display: block; margin-top: 10px; text-align: center; font-size: 0.88rem; color: var(--muted); }
+  .register:hover { color: var(--ink); }
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 46px; }
+  .pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+  .pw-toggle:hover { color: var(--ink); }
+  .pw-toggle:focus-visible { outline: 3px solid var(--aurora); outline-offset: 0; }
+  .pw-toggle .eye-off { display: none; }
+  .pw-toggle.on .eye { display: none; }
+  .pw-toggle.on .eye-off { display: block; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">Integrated Polar Science and Outreach</h1>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="prefixed">
+          <select id="prefix" aria-label="ID type" name="prefix">
+            <option value="US-">US-</option>
+            <option value="RS-">RS-</option>
+          </select>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="your name" required>
+        </div>
+        <p class="hint">Choose <strong>US-</strong> if you are a user or <strong>RS-</strong> if you are a researcher, then type your name.</p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false" aria-controls="password">
+            <svg class="eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn" type="submit">Sign in</button>
+      <a class="forgot" href="forgot-password.html">Forgot password?</a>
+      <a class="register" href="register.html">New here? Register</a>
+    </form>
+  </main>
+
+  <footer class="site-footer">&copy; 2026 Integrated Polar Science and Outreach. All rights reserved.</footer>
+
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup" role="alertdialog" aria-modal="true" aria-labelledby="popupTitle" aria-describedby="popupText">
+      <h2 id="popupTitle">Please check</h2>
+      <p id="popupText"></p>
+      <button type="button" id="popupOk">OK</button>
+    </div>
+  </div>
+
+<script src="auth.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var existing = IPSOAuth.get();
+  if (existing) { location.replace(IPSOAuth.home(existing.role)); return; }
+
+  function showPopup(text) { $('popupText').textContent = text; $('popupOverlay').classList.add('show'); $('popupOk').focus(); }
+  function closePopup() { $('popupOverlay').classList.remove('show'); }
+  $('popupOk').addEventListener('click', closePopup);
+  $('popupOverlay').addEventListener('click', function (e) { if (e.target === this) closePopup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });
+
+  // Typing or pasting a full ID such as "RS-asha" picks the matching option automatically
+  $('username').addEventListener('input', function () {
+    var m = /^(US|RS)-/i.exec(this.value);
+    if (m) { $('prefix').value = m[1].toUpperCase() + '-'; this.value = this.value.slice(3); }
+    this.value = this.value.replace(/[^A-Za-z0-9_]/g, '');
+  });
+
+  $('pwToggle').addEventListener('click', function () {
+    var pw = $('password'), show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    this.classList.toggle('on', show);
+    this.setAttribute('aria-pressed', show);
+    this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    pw.focus();
+  });
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('username').value.trim(), pw = $('password').value;
+    if (!name) return showPopup('Please enter your username.');
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) return showPopup('Username must be 3\u201320 letters, numbers or underscores.');
+    if (!pw) return showPopup('Please enter your password.');
+    var id = $('prefix').value + name;   // e.g. US-asha or RS-asha
+
+    /* TODO: verify the username and password on your server before continuing. */
+    var role = IPSOAuth.start(id);
+    location.href = IPSOAuth.home(role);   // US- -> user/index.html, RS- -> researcher/dashboard.html
+  });
+})();
+</script>
+</body>
+</html>

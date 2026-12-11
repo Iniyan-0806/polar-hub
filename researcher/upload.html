@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" data-area="researcher"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload – Integrated Polar Science and Outreach</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<script src="../auth.js"></script>
+<link rel="stylesheet" href="../style.css"></head>
+<body class="researcher">
+<header><div class="wrap bar"><a class="brand" href="../researcher/dashboard.html">IPSO</a><nav aria-label="Main"><a href="dashboard.html">Dashboard</a><a href="upload.html" class="on" aria-current="page">Upload</a><a href="submissions.html">My submissions</a><a href="repository.html">Repository</a></nav><span class="who" data-who></span><span class="badge">Researcher</span><a class="btn" href="../index.html" data-logout>Log out</a></div></header>
+<main>
+<div class="page-title"><div class="wrap"><p class="eyebrow">Researcher portal</p><h1>Upload research information</h1><p class="lead">Submissions are validated and then reviewed by an admin.</p></div></div><section><div class="wrap"><form class="up" action="#" method="post" enctype="multipart/form-data">
+<div class="fld"><label for="cat">Content category</label><select id="cat" name="category" required><option value="">Select a category</option><option>Expedition Report</option><option>Scientific Dataset</option><option>Publication</option><option>Photograph / Video</option></select></div>
+<div class="fld"><label for="title">Title</label><input id="title" name="title" type="text" maxlength="200" required></div>
+<div class="fld"><label for="desc">Description</label><textarea id="desc" name="description" required></textarea></div>
+<div class="fld"><label for="file">Research file</label><input id="file" name="file" type="file" accept=".pdf,.csv,.nc,.geojson,.mp4,.jpg,.jpeg,.png,.zip" required><small>PDF, CSV, NetCDF (.nc), GeoJSON, MP4, JPG, PNG or ZIP.</small></div>
+<button class="btn solid" type="submit">Submit for admin approval</button></form></div></section>
+</main>
+<footer><div class="wrap"><p>&copy; 2026 Integrated Polar Science and Outreach. All rights reserved.</p></div></footer>
+</body></html>
